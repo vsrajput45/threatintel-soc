@@ -15,6 +15,7 @@ if str(BACKEND_DIR) not in sys.path:
 from database import Base, SessionLocal, engine
 from engine.parsers import parse_feed_content
 from engine.validators import detect_and_validate_ioc
+import main
 from main import app
 from seed import seed_database
 
@@ -25,9 +26,10 @@ def client():
     Base.metadata.create_all(bind=engine)
     db = SessionLocal()
     try:
-        seed_database(db)
+        seed_database(db, include_demo=False)
     finally:
         db.close()
+    main._DB_INITIALIZED = True
     with TestClient(app) as c:
         yield c
 
@@ -127,3 +129,43 @@ def test_api_empty_state_ingestion_correlation_blocklist_and_pdf(client: TestCli
     pdf_resp = client.get("/api/reports/export?format=pdf", headers=headers)
     assert pdf_resp.status_code == 200
     assert pdf_resp.content[:4] == b"%PDF"
+
+
+def test_seeded_demo_dashboard_state():
+    Base.metadata.drop_all(bind=engine)
+    Base.metadata.create_all(bind=engine)
+    db = SessionLocal()
+    try:
+        seed_database(db, include_demo=True)
+    finally:
+        db.close()
+    main._DB_INITIALIZED = True
+
+    with TestClient(app) as c:
+        headers = _auth_headers(c)
+
+        health = c.get("/api/health")
+        assert health.status_code == 200
+        assert health.json()["status"] == "OPERATIONAL"
+        assert health.json()["total_feeds"] == 5
+
+        dash = c.get("/api/dashboard/summary?days=14", headers=headers)
+        assert dash.status_code == 200
+        kpis = dash.json()["kpis"]
+        assert kpis["total_feeds_connected"] == 5
+        assert kpis["unique_indicators"] >= 15
+        assert kpis["high_priority_correlated"] >= 2
+        assert kpis["repeated_indicators"] >= 6
+
+        corr = c.get("/api/correlation", headers=headers)
+        assert corr.status_code == 200
+        assert corr.json()["summary"]["high_priority_count"] >= 2
+        assert len(corr.json()["graph"]["ioc_nodes"]) >= 5
+
+        bl = c.get("/api/blocklists", headers=headers)
+        assert bl.status_code == 200
+        assert len(bl.json()["items"]) == 1
+
+        logs = c.get("/api/logs", headers=headers)
+        assert logs.status_code == 200
+        assert logs.json()["total"] >= 5
