@@ -38,7 +38,7 @@ export function SettingsPage({ onDataChanged }) {
         body: JSON.stringify(form),
       });
       setForm((prev) => ({ ...prev, ...updated }));
-      addToast('Settings saved and risk scores recalculated.', 'success', 'Settings Saved');
+      addToast('Settings saved. Risk scores recalculated.', 'success', 'Saved');
       onDataChanged?.();
     } catch (err) {
       setErrorMsg(err.message);

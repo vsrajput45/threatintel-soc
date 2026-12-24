@@ -175,18 +175,40 @@ export function Sidebar({
 
         {renderNavList(collapsed)}
 
-        <div className="px-3 py-2.5 border-t border-white/[0.08]">
+        <div className="px-3 py-2.5 border-t border-white/[0.08] space-y-2">
           {!collapsed ? (
-            <div className="flex items-center justify-between text-[10px] font-mono-tabular text-[#8493AA]">
-              <span>RULE ENGINE</span>
-              <span className="inline-flex items-center gap-1.5 text-[#00D68F]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#00D68F]" />
-                ACTIVE
-              </span>
-            </div>
+            <>
+              <div className="flex items-center justify-between text-[10px] font-mono-tabular text-[#8493AA]">
+                <span>RULE ENGINE</span>
+                <span className="inline-flex items-center gap-1.5 text-[#00D68F]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#00D68F]" />
+                  ACTIVE
+                </span>
+              </div>
+              <div className="pt-1.5 border-t border-white/[0.06] text-[10px] text-[#5C6C84] leading-snug">
+                <p>Built by Vivek Kumar</p>
+                <a
+                  href="https://github.com/vsrajput45/threatintel-soc"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-mono-tabular text-[#8493AA] hover:text-[#00C8FF] transition-colors truncate block"
+                >
+                  github.com/vsrajput45/threatintel-soc
+                </a>
+              </div>
+            </>
           ) : (
-            <div className="flex justify-center" title="Rule-based scoring active">
-              <span className="h-2 w-2 rounded-full bg-[#00D68F]" />
+            <div className="flex flex-col items-center gap-1.5">
+              <span className="h-2 w-2 rounded-full bg-[#00D68F]" title="Rule-based scoring active" />
+              <a
+                href="https://github.com/vsrajput45/threatintel-soc"
+                target="_blank"
+                rel="noreferrer"
+                title="Built by Vivek Kumar · github.com/vsrajput45/threatintel-soc"
+                className="text-[9px] font-mono-tabular text-[#8493AA] hover:text-[#00C8FF]"
+              >
+                GH
+              </a>
             </div>
           )}
         </div>
@@ -220,6 +242,17 @@ export function Sidebar({
               </button>
             </div>
             {renderNavList(false)}
+            <div className="px-3.5 py-2.5 border-t border-white/[0.08] text-[10px] text-[#5C6C84] leading-snug">
+              <p>Built by Vivek Kumar</p>
+              <a
+                href="https://github.com/vsrajput45/threatintel-soc"
+                target="_blank"
+                rel="noreferrer"
+                className="font-mono-tabular text-[#8493AA] hover:text-[#00C8FF] transition-colors truncate block"
+              >
+                github.com/vsrajput45/threatintel-soc
+              </a>
+            </div>
           </aside>
         </div>
       )}

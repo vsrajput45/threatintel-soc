@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Check, Copy } from 'lucide-react';
 
 const SEVERITY_STYLES = {
   CRITICAL: 'bg-[#FF4560]/12 text-[#FF4560] border-[#FF4560]/30',
@@ -130,6 +131,37 @@ export function AnimatedCounter({ value, duration = 550 }) {
   }, [target, duration]);
 
   return <span className="tabular-nums">{display.toLocaleString()}</span>;
+}
+
+export function CopyIOCButton({ value }) {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = (e) => {
+    e.stopPropagation();
+    if (!value) return;
+    navigator.clipboard?.writeText(value);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1400);
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={handleCopy}
+      title={copied ? 'Copied' : `Copy ${value}`}
+      aria-label={`Copy ${value}`}
+      className="inline-flex items-center gap-1 px-1 py-0.5 rounded text-[var(--text-secondary)] hover:text-[#00C8FF] transition-colors shrink-0 cursor-pointer"
+    >
+      {copied ? (
+        <>
+          <Check className="h-3 w-3 text-[#00D68F]" />
+          <span className="text-[10px] font-mono-tabular text-[#00D68F]">Copied</span>
+        </>
+      ) : (
+        <Copy className="h-3 w-3" />
+      )}
+    </button>
+  );
 }
 
 export function SkeletonCard({ className = '' }) {

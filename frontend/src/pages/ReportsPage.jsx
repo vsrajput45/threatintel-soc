@@ -9,9 +9,9 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { apiRequest, downloadAuthenticatedFile, formatTimestamp } from '../lib/api';
+import { apiRequest, downloadAuthenticatedFile, formatFullTimestamp, formatRelativeTime } from '../lib/api';
 import { useToast } from '../context/ToastContext';
-import { IOCTypeBadge, RiskScoreMeter, SeverityBadge } from '../components/ui/Badges';
+import { CopyIOCButton, IOCTypeBadge, RiskScoreMeter, SeverityBadge } from '../components/ui/Badges';
 
 export function ReportsPage({ onOpenIOC, refreshKey }) {
   const { addToast } = useToast();
@@ -144,8 +144,11 @@ export function ReportsPage({ onOpenIOC, refreshKey }) {
                   ThreatIntel SOC Summary ({report.start_date} to {report.end_date})
                 </h2>
               </div>
-              <span className="text-[11px] font-mono-tabular text-[var(--text-secondary)]">
-                Generated {formatTimestamp(report.generated_at)}
+              <span
+                title={formatFullTimestamp(report.generated_at)}
+                className="text-[11px] font-mono-tabular text-[var(--text-secondary)]"
+              >
+                Generated {formatRelativeTime(report.generated_at)}
               </span>
             </div>
 
@@ -281,7 +284,14 @@ export function ReportsPage({ onOpenIOC, refreshKey }) {
                         onClick={() => onOpenIOC?.(ioc.id)}
                         className="hover:bg-[var(--bg-card-elevated)]/65 cursor-pointer"
                       >
-                        <td className="px-3.5 py-2.5 font-mono-tabular font-medium text-[var(--text-primary)]">{ioc.value}</td>
+                        <td className="px-3.5 py-2.5">
+                          <div className="flex items-center gap-1.5 max-w-[260px]">
+                            <span className="font-mono-tabular font-medium text-[var(--text-primary)] truncate" title={ioc.value}>
+                              {ioc.value}
+                            </span>
+                            <CopyIOCButton value={ioc.value} />
+                          </div>
+                        </td>
                         <td className="px-3.5 py-2.5"><IOCTypeBadge type={ioc.ioc_type} /></td>
                         <td className="px-3.5 py-2.5 text-[var(--text-secondary)]">{ioc.threat_category}</td>
                         <td className="px-3.5 py-2.5 font-mono-tabular text-[#00C8FF]">{ioc.source_count}</td>

@@ -26,10 +26,11 @@ import {
   Rss,
   ShieldAlert,
 } from 'lucide-react';
-import { apiRequest, formatRelativeTime, formatTimestamp } from '../lib/api';
+import { apiRequest, formatFullTimestamp, formatRelativeTime, formatTimestamp } from '../lib/api';
 import { useToast } from '../context/ToastContext';
 import {
   AnimatedCounter,
+  CopyIOCButton,
   FeedStatusBadge,
   IOCTypeBadge,
   RiskScoreMeter,
@@ -565,8 +566,13 @@ export function OverviewPage({ onOpenIOC, onNavigate, refreshKey }) {
                       onClick={() => onOpenIOC(ioc.id)}
                       className="hover:bg-[var(--accent-primary)]/[0.05] cursor-pointer transition-colors"
                     >
-                      <td className="px-4 py-2.5 font-mono-tabular font-medium text-[var(--text-primary)] max-w-[230px] truncate">
-                        {ioc.value}
+                      <td className="px-4 py-2.5 max-w-[230px]">
+                        <div className="flex items-center gap-1.5">
+                          <span className="font-mono-tabular font-medium text-[var(--text-primary)] truncate" title={ioc.value}>
+                            {ioc.value}
+                          </span>
+                          <CopyIOCButton value={ioc.value} />
+                        </div>
                       </td>
                       <td className="px-3 py-2.5">
                         <IOCTypeBadge type={ioc.ioc_type} />
@@ -626,7 +632,10 @@ export function OverviewPage({ onOpenIOC, onNavigate, refreshKey }) {
                     >
                       {log.event_type}
                     </span>
-                    <span className="text-[10px] text-[var(--text-muted)] font-mono-tabular">
+                    <span
+                      title={formatFullTimestamp(log.timestamp)}
+                      className="text-[10px] text-[var(--text-muted)] font-mono-tabular"
+                    >
                       {formatRelativeTime(log.timestamp)}
                     </span>
                   </div>

@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Eye, Filter, Flame, GitMerge, Search, ShieldAlert } from 'lucide-react';
-import { apiRequest, formatTimestamp } from '../lib/api';
+import { apiRequest, formatFullTimestamp, formatRelativeTime } from '../lib/api';
 import { useToast } from '../context/ToastContext';
 import { SortableTable } from '../components/ui/SortableTable';
-import { IOCTypeBadge, PriorityBadge, RiskScoreMeter, SeverityBadge } from '../components/ui/Badges';
+import { CopyIOCButton, IOCTypeBadge, PriorityBadge, RiskScoreMeter, SeverityBadge } from '../components/ui/Badges';
 
 export function ThreatDashboardPage({ onOpenIOC, refreshKey }) {
   const { addToast } = useToast();
@@ -61,10 +61,11 @@ export function ThreatDashboardPage({ onOpenIOC, refreshKey }) {
       label: 'IOC Value',
       sortable: true,
       render: (row) => (
-        <div className="max-w-[230px]">
+        <div className="flex items-center gap-1.5 max-w-[230px]">
           <p className="font-mono-tabular font-medium text-[var(--text-primary)] truncate" title={row.value}>
             {row.value}
           </p>
+          <CopyIOCButton value={row.value} />
         </div>
       ),
     },
@@ -130,8 +131,11 @@ export function ThreatDashboardPage({ onOpenIOC, refreshKey }) {
       label: 'First Seen',
       sortable: true,
       render: (row) => (
-        <span className="font-mono-tabular text-[11px] text-[var(--text-secondary)]">
-          {formatTimestamp(row.first_seen)}
+        <span
+          title={formatFullTimestamp(row.first_seen)}
+          className="font-mono-tabular text-[11px] text-[var(--text-secondary)]"
+        >
+          {formatRelativeTime(row.first_seen)}
         </span>
       ),
     },
@@ -140,8 +144,11 @@ export function ThreatDashboardPage({ onOpenIOC, refreshKey }) {
       label: 'Last Seen',
       sortable: true,
       render: (row) => (
-        <span className="font-mono-tabular text-[11px] text-[var(--text-secondary)]">
-          {formatTimestamp(row.last_seen)}
+        <span
+          title={formatFullTimestamp(row.last_seen)}
+          className="font-mono-tabular text-[11px] text-[var(--text-secondary)]"
+        >
+          {formatRelativeTime(row.last_seen)}
         </span>
       ),
     },

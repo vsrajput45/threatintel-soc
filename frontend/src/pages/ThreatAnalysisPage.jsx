@@ -9,9 +9,10 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { apiRequest, formatTimestamp } from '../lib/api';
+import { apiRequest, formatFullTimestamp, formatRelativeTime } from '../lib/api';
 import { useToast } from '../context/ToastContext';
 import {
+  CopyIOCButton,
   IOCTypeBadge,
   PriorityBadge,
   RiskScoreMeter,
@@ -136,9 +137,12 @@ export function ThreatAnalysisPage({ selectedIocId, onSelectIocId, refreshKey })
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <span className="soc-eyebrow">Active Indicator</span>
-                  <h2 className="text-lg font-bold font-mono-tabular text-[var(--text-primary)] break-all mt-1">
-                    {detail.value}
-                  </h2>
+                  <div className="flex items-center gap-2 mt-1">
+                    <h2 className="text-lg font-bold font-mono-tabular text-[var(--text-primary)] break-all">
+                      {detail.value}
+                    </h2>
+                    <CopyIOCButton value={detail.value} />
+                  </div>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   <IOCTypeBadge type={detail.ioc_type} />
@@ -170,11 +174,15 @@ export function ThreatAnalysisPage({ selectedIocId, onSelectIocId, refreshKey })
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div className="p-2.5 rounded bg-[var(--bg-secondary)]/60 border border-[var(--border-subtle)] flex justify-between">
                   <span className="text-[var(--text-secondary)]">First Seen</span>
-                  <span className="font-mono-tabular">{formatTimestamp(detail.first_seen)}</span>
+                  <span title={formatFullTimestamp(detail.first_seen)} className="font-mono-tabular">
+                    {formatRelativeTime(detail.first_seen)}
+                  </span>
                 </div>
                 <div className="p-2.5 rounded bg-[var(--bg-secondary)]/60 border border-[var(--border-subtle)] flex justify-between">
                   <span className="text-[var(--text-secondary)]">Last Seen</span>
-                  <span className="font-mono-tabular">{formatTimestamp(detail.last_seen)}</span>
+                  <span title={formatFullTimestamp(detail.last_seen)} className="font-mono-tabular">
+                    {formatRelativeTime(detail.last_seen)}
+                  </span>
                 </div>
               </div>
             </section>
@@ -217,7 +225,10 @@ export function ThreatAnalysisPage({ selectedIocId, onSelectIocId, refreshKey })
                       <div>
                         <p className="font-semibold text-[var(--text-primary)]">{src.feed_name}</p>
                         <p className="text-[var(--text-secondary)] font-mono-tabular text-[11px]">
-                          Reported Category: {src.raw_category || 'Unspecified'} · Last Seen {formatTimestamp(src.last_seen_in_feed)}
+                          Reported Category: {src.raw_category || 'Unspecified'} · Seen{' '}
+                          <span title={formatFullTimestamp(src.last_seen_in_feed)}>
+                            {formatRelativeTime(src.last_seen_in_feed)}
+                          </span>
                         </p>
                       </div>
                       <div className="flex items-center gap-2">

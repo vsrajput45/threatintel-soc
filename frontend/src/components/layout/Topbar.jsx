@@ -11,7 +11,7 @@ import {
   UserCircle2,
 } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
-import { formatRelativeTime } from '../../lib/api';
+import { formatFullTimestamp, formatRelativeTime } from '../../lib/api';
 import { NAV_ITEMS } from './Sidebar';
 
 export function Topbar({
@@ -185,7 +185,10 @@ export function Topbar({
                         >
                           {n.event_type}
                         </span>
-                        <span className="text-[10px] text-[var(--text-muted)] font-mono-tabular">
+                        <span
+                          title={formatFullTimestamp(n.timestamp)}
+                          className="text-[10px] text-[var(--text-muted)] font-mono-tabular"
+                        >
                           {formatRelativeTime(n.timestamp)}
                         </span>
                       </div>

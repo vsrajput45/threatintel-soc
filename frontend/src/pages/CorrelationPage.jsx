@@ -11,7 +11,7 @@ import {
 } from 'recharts';
 import { apiRequest } from '../lib/api';
 import { useToast } from '../context/ToastContext';
-import { IOCTypeBadge, PriorityBadge, RiskScoreMeter, SeverityBadge, ValidationBadge } from '../components/ui/Badges';
+import { CopyIOCButton, IOCTypeBadge, PriorityBadge, RiskScoreMeter, SeverityBadge, ValidationBadge } from '../components/ui/Badges';
 
 function RelationshipGraph({ graph, onOpenIOC }) {
   const [hoveredNode, setHoveredNode] = useState(null);
@@ -223,7 +223,7 @@ export function CorrelationPage({ onOpenIOC, onDataChanged, refreshKey }) {
         body: JSON.stringify(thresholds),
       });
       setData(res);
-      addToast('Correlation thresholds updated and IOCs re-scored.', 'success', 'Rules Updated');
+      addToast('Rules saved. IOC scores recalculated.', 'success', 'Saved');
       onDataChanged?.();
     } catch (err) {
       setRuleError(err.message);
@@ -456,7 +456,14 @@ export function CorrelationPage({ onOpenIOC, onDataChanged, refreshKey }) {
                     className="hover:bg-[var(--bg-card-elevated)]/65 cursor-pointer"
                   >
                     <td className="px-3.5 py-2.5 font-mono-tabular text-[var(--text-secondary)]">#{index + 1}</td>
-                    <td className="px-3.5 py-2.5 font-mono-tabular font-medium text-[var(--text-primary)]">{ioc.value}</td>
+                    <td className="px-3.5 py-2.5">
+                      <div className="flex items-center gap-1.5 max-w-[260px]">
+                        <span className="font-mono-tabular font-medium text-[var(--text-primary)] truncate" title={ioc.value}>
+                          {ioc.value}
+                        </span>
+                        <CopyIOCButton value={ioc.value} />
+                      </div>
+                    </td>
                     <td className="px-3.5 py-2.5"><IOCTypeBadge type={ioc.ioc_type} /></td>
                     <td className="px-3.5 py-2.5 font-mono-tabular text-[#00C8FF] font-semibold">{ioc.source_count}</td>
                     <td className="px-3.5 py-2.5"><ValidationBadge status={ioc.validation_status} /></td>

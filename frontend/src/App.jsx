@@ -64,7 +64,7 @@ function SOCWorkspace() {
   useEffect(() => {
     const onUnauth = () => {
       setUser(null);
-      addToast('Session expired. Please re-authenticate.', 'warning', 'Session Ended');
+      addToast('Session expired. Sign in again.', 'warning', 'Session Expired');
     };
     window.addEventListener('threatintel:unauthorized', onUnauth);
     return () => window.removeEventListener('threatintel:unauthorized', onUnauth);
@@ -94,7 +94,7 @@ function SOCWorkspace() {
     setSyncingAll(true);
     try {
       const res = await apiRequest('/api/feeds/sync-all', { method: 'POST' });
-      addToast(`Synchronized ${res.synced_count} feeds.`, 'success', 'Feed Sync Complete');
+      addToast(`Feeds synced. ${res.synced_count} feed(s) checked.`, 'success', 'Feed Sync');
       triggerRefresh();
     } catch (err) {
       addToast(err.message, 'error', 'Sync Failed');

@@ -1,9 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { CheckCircle2, Search, X } from 'lucide-react';
-import { apiRequest, formatTimestamp } from '../lib/api';
+import { apiRequest, formatFullTimestamp, formatRelativeTime } from '../lib/api';
 import { useToast } from '../context/ToastContext';
 import { SortableTable } from '../components/ui/SortableTable';
 import {
+  CopyIOCButton,
   IOCTypeBadge,
   PriorityBadge,
   RiskScoreMeter,
@@ -85,9 +86,12 @@ export function IOCExplorerPage({ initialSearch = '', onOpenIOC, refreshKey }) {
       sortable: true,
       render: (row) => (
         <div className="max-w-[260px]">
-          <p className="font-mono-tabular font-medium text-[var(--text-primary)] truncate" title={row.value}>
-            {row.value}
-          </p>
+          <div className="flex items-center gap-1.5">
+            <p className="font-mono-tabular font-medium text-[var(--text-primary)] truncate" title={row.value}>
+              {row.value}
+            </p>
+            <CopyIOCButton value={row.value} />
+          </div>
           <p className="text-[10px] font-mono-tabular text-[var(--text-muted)]">
             {row.occurrence_count} sightings • {row.correlation_confidence}
           </p>
@@ -150,8 +154,11 @@ export function IOCExplorerPage({ initialSearch = '', onOpenIOC, refreshKey }) {
       label: 'Last Seen',
       sortable: true,
       render: (row) => (
-        <span className="font-mono-tabular text-[11px] text-[var(--text-secondary)]">
-          {formatTimestamp(row.last_seen)}
+        <span
+          title={formatFullTimestamp(row.last_seen)}
+          className="font-mono-tabular text-[11px] text-[var(--text-secondary)]"
+        >
+          {formatRelativeTime(row.last_seen)}
         </span>
       ),
     },

@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { CheckCircle2, Loader2, Plus, RefreshCw, Rss, Trash2, Upload } from 'lucide-react';
-import { apiRequest, formatRelativeTime, formatTimestamp } from '../lib/api';
+import { apiRequest, formatFullTimestamp, formatRelativeTime } from '../lib/api';
 import { useToast } from '../context/ToastContext';
 import { FeedStatusBadge } from '../components/ui/Badges';
 import { ModalDialog } from '../components/ui/ModalDialog';
@@ -62,7 +62,7 @@ export function FeedManagementPage({ onDataChanged }) {
           feed.name
         );
       } else {
-        addToast(`Synced '${feed.name}' (${res.feed.indicator_count} indicators).`, 'success', 'Feed Synced');
+        addToast(`Feed synced. ${res.feed.indicator_count} indicators processed.`, 'success', 'Feed Synced');
       }
       await loadFeeds();
       onDataChanged?.();
@@ -79,7 +79,7 @@ export function FeedManagementPage({ onDataChanged }) {
       const res = await apiRequest('/api/feeds/sync-all', { method: 'POST' });
       const errors = (res.results || []).filter((r) => r.status === 'ERROR').length;
       addToast(
-        `Synced ${res.synced_count} feed(s)${errors ? ` (${errors} failed)` : ''}.`,
+        `Feed sync complete. ${res.synced_count} feed(s) checked${errors ? `, ${errors} failed` : ''}.`,
         errors ? 'warning' : 'success',
         'Sync Complete'
       );
@@ -208,10 +208,12 @@ export function FeedManagementPage({ onDataChanged }) {
       key: 'last_sync',
       label: 'Last Sync',
       render: (row) => (
-        <div>
-          <p className="font-mono-tabular text-[11px] text-[var(--text-primary)]">{formatRelativeTime(row.last_sync)}</p>
-          <p className="font-mono-tabular text-[10px] text-[var(--text-secondary)]">{formatTimestamp(row.last_sync)}</p>
-        </div>
+        <span
+          title={formatFullTimestamp(row.last_sync)}
+          className="font-mono-tabular text-[11px] text-[var(--text-secondary)]"
+        >
+          {formatRelativeTime(row.last_sync)}
+        </span>
       ),
     },
     {

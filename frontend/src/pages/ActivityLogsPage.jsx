@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { ChevronDown, ChevronRight, Loader2, Search } from 'lucide-react';
-import { apiRequest, formatRelativeTime, formatTimestamp } from '../lib/api';
+import { apiRequest, formatFullTimestamp, formatRelativeTime } from '../lib/api';
 import { useToast } from '../context/ToastContext';
 
 export function ActivityLogsPage({ refreshKey }) {
@@ -130,7 +130,7 @@ export function ActivityLogsPage({ refreshKey }) {
                     </div>
                     <div className="flex items-center gap-3 shrink-0 text-[11px] font-mono-tabular text-[var(--text-secondary)]">
                       <span>{log.actor}</span>
-                      <span title={formatTimestamp(log.timestamp)}>{formatRelativeTime(log.timestamp)}</span>
+                      <span title={formatFullTimestamp(log.timestamp)}>{formatRelativeTime(log.timestamp)}</span>
                     </div>
                   </button>
                   {expanded && (

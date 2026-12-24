@@ -101,7 +101,7 @@ export function LoginPage({ onAuthenticated }) {
       return;
     }
     setSubmitting(true);
-    setStatus({ type: 'pending', message: 'Signing in...' });
+    setStatus({ type: 'loading', message: 'Signing in...' });
     try {
       const res = await apiRequest('/api/auth/login', {
         method: 'POST',
@@ -294,9 +294,8 @@ export function LoginPage({ onAuthenticated }) {
               </button>
             </form>
 
-            <div className="mt-5 pt-4 border-t border-white/[0.07] text-[11px] text-[#5C6C84] flex items-center justify-between font-mono-tabular">
-              <span>SOC ANALYST WORKSPACE</span>
-              <span>NON-AI</span>
+            <div className="mt-5 pt-4 border-t border-white/[0.07] text-[11px] text-[#8493AA] text-center">
+              ThreatIntel SOC · Cybersecurity portfolio project by Vivek Kumar
             </div>
           </div>
         </div>

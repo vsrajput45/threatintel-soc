@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { AlertTriangle, Download, FileCode2, Loader2, ShieldBan, Trash2 } from 'lucide-react';
-import { apiRequest, downloadAuthenticatedFile, formatTimestamp } from '../lib/api';
+import { apiRequest, downloadAuthenticatedFile, formatFullTimestamp, formatRelativeTime } from '../lib/api';
 import { useToast } from '../context/ToastContext';
-import { IOCTypeBadge, SeverityBadge } from '../components/ui/Badges';
+import { CopyIOCButton, IOCTypeBadge, SeverityBadge } from '../components/ui/Badges';
 
 const IOC_TYPE_GROUPS = [
   { label: 'IP Blocklist (IPv4 / IPv6)', types: ['IPv4', 'IPv6'] },
@@ -329,6 +329,7 @@ export function BlocklistGeneratorPage({ refreshKey }) {
                       <span className="font-mono-tabular text-[var(--text-primary)] truncate">
                         {item.value}
                       </span>
+                      <CopyIOCButton value={item.value} />
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
                       <SeverityBadge severity={item.severity} />
@@ -373,7 +374,8 @@ export function BlocklistGeneratorPage({ refreshKey }) {
                 <div>
                   <span className="font-semibold text-[var(--text-primary)]">{bl.name}</span>
                   <span className="ml-3 font-mono-tabular text-[11px] text-[var(--text-secondary)]">
-                    {bl.format} · {bl.item_count} IOCs · {formatTimestamp(bl.created_at)}
+                    {bl.format} · {bl.item_count} IOCs ·{' '}
+                    <span title={formatFullTimestamp(bl.created_at)}>{formatRelativeTime(bl.created_at)}</span>
                   </span>
                 </div>
                 <button
