@@ -40,12 +40,14 @@ persistent PostgreSQL database.
    `POSTGRES_URL` to Production, Preview, and Development. The backend uses this
    value automatically. The integration's URL is server-side and is not used in
    browser code.
-3. Add `THREATINTEL_SECRET_KEY` to Vercel as a sensitive variable for
-   Production, Preview, and Development. Use a long random value and do not use
-   a `VITE_` prefix.
+3. Set `THREATINTEL_SECRET_KEY` and `THREATINTEL_ADMIN_PASSWORD` as sensitive
+   variables for Production, Preview, and Development. Use long random values
+   and do not use a `VITE_` prefix. The admin password is applied to the seeded
+   analyst account when the backend initializes.
 4. Deploy. On the first API request, SQLAlchemy creates the application tables
    and seeds the demo analyst and default settings.
-5. Replace the seeded demo login before sharing the deployment publicly.
+5. The deployment-managed admin password replaces the demo credential on
+   startup. Do not share the demo password from the local quick-start section.
 
 The Vercel backend intentionally fails to start without `DATABASE_URL` or
 `POSTGRES_URL`, rather than silently falling back to temporary SQLite storage.
