@@ -24,3 +24,5 @@ __pycache__/
 # OS / Editor files
 .DS_Store
 Thumbs.db
+.env*
+!.env.example
