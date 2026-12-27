@@ -33,9 +33,11 @@ python -m pytest backend/tests/test_engine.py -v
 The frontend calls `/api` on the same Vercel origin. Supabase provides the
 persistent PostgreSQL database.
 
-1. The `threatintel-soc` Vercel project is linked to this repository. Deploy the
-   `main` branch from the repository root; `vercel.json` routes `/api/*` to
-   FastAPI and all other paths to the Vite frontend.
+1. The `threatintel-soc` Vercel project is deployed from this repository root.
+   To enable automatic deployments on Git pushes, connect GitHub under Vercel
+   Account Settings → Authentication, then run `vercel git connect`.
+   `vercel.json` routes `/api/*` to FastAPI and all other paths to the Vite
+   frontend.
 2. The Vercel Supabase integration provisions PostgreSQL and supplies
    `POSTGRES_URL` to Production, Preview, and Development. The backend uses this
    value automatically. The integration's URL is server-side and is not used in
