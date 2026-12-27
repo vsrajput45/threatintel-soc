@@ -1,5 +1,6 @@
 const TOKEN_KEY = 'threatintel_token';
 const USER_KEY = 'threatintel_user';
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
 
 export function getStoredToken() {
   return localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY) || null;
@@ -39,7 +40,8 @@ export async function apiRequest(path, options = {}) {
     headers.set('Content-Type', 'application/json');
   }
 
-  const response = await fetch(path, {
+  const requestPath = path.startsWith('/') ? path : `/${path}`;
+  const response = await fetch(`${API_BASE_URL}${requestPath}`, {
     ...options,
     headers,
   });
